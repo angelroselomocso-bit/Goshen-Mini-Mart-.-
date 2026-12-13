@@ -4,7 +4,7 @@ session_start();
 
 const STORE_NAME = 'Inventory Sales System';
 const STORE_TAGLINE = 'Groceries, drinks, and school supplies';
-$pdo = new PDO('mysql:host=localhost;dbname=inventory_sales_db;charset=utf8mb4', 'root', '', [
+$pdo = new PDO('mysql:host=' . (getenv('MYSQLHOST') ?: 'localhost') . ';port=' . (getenv('MYSQLPORT') ?: '3306') . ';dbname=' . (getenv('DB_NAME') ?: 'inventory_sales_db') . ';charset=utf8mb4', getenv('MYSQLUSER') ?: 'root', getenv('MYSQLPASSWORD') ?: '', [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 ]);
